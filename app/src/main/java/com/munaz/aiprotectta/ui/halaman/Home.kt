@@ -23,13 +23,15 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
 import androidx.navigation.NavController
 import com.munaz.aiprotectta.R
+import com.munaz.aiprotectta.Utils.hasCameraPermission
 import com.munaz.aiprotectta.navigasi.Nav
-import com.munaz.aiprotectta.ui.theme.Typography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,11 +39,8 @@ fun Home(navController: NavController) {
     Scaffold (
         topBar = {
         TopAppBar(title = {
-            Text(text  = stringResource(R.string.app_name)) },
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.primary,  // Background color
-                titleContentColor = MaterialTheme.colorScheme.secondary // Text color
-            ))
+            Text(text  = stringResource(R.string.app_name))
+            })
         }
     ){paddingValues ->
         Column(modifier = Modifier
@@ -50,7 +49,7 @@ fun Home(navController: NavController) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            button("Mulai", Nav.About.route, navController)
+            button("Mulai", Nav.Detections.route, navController)
             button("About", Nav.About.route, navController)
         }
     }
@@ -58,6 +57,7 @@ fun Home(navController: NavController) {
 
 @Composable
 fun button(Text: String = "About", route: String, navController: NavController) {
+    val context = LocalContext.current
     Button(
         onClick = {
             navController.navigate(route)
@@ -80,5 +80,6 @@ fun button(Text: String = "About", route: String, navController: NavController) 
         }
     }
 }
+
 
 
