@@ -1,4 +1,4 @@
-package com.munaz.aiprotectta.Utils
+package com.munaz.aiprotectta.utils
 
 import android.content.Context
 import android.content.pm.PackageManager

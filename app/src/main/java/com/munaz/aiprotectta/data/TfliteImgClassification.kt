@@ -50,7 +50,7 @@ class TfliteImgClassification(
       .setOrientation(getOrientationFromRotation(rotation))
       .build()
 
-   val labels = loadLabelsFromFile(context, "labels.txt")
+//   val labels = loadLabelsFromFile(context, "labels.txt")
 
     val results = classifier?.classify(tensorImage, imageProcessingOptions)
 

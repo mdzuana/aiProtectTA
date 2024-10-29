@@ -8,7 +8,8 @@ import com.munaz.aiprotectta.domain.ImgClassifier
 
 class ImgAnalyzer(
   private val classifier: ImgClassifier,
-  private val onResults: (List<Classification>) -> Unit): ImageAnalysis.Analyzer {
+  private val onResults: (List<Classification>) -> Unit
+): ImageAnalysis.Analyzer {
     private var frameSkipCounter = 0
 
     override fun analyze(image: ImageProxy) {

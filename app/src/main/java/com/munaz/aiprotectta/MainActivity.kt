@@ -23,7 +23,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.munaz.aiprotectta.Utils.hasCameraPermission
+import com.munaz.aiprotectta.utils.hasCameraPermission
 import com.munaz.aiprotectta.data.TfliteImgClassification
 import com.munaz.aiprotectta.domain.Classification
 import com.munaz.aiprotectta.navigasi.Nav
@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
                     ImgAnalyzer(
                         classifier = TfliteImgClassification(
                             context = applicationContext,
-                            modelPath =  "2.tflite",
+                            modelPath =  "1.tflite",
                         ),
                         onResults = {
                             Log.d(TAG, it.toString())
