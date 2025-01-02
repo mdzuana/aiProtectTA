@@ -11,33 +11,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.currentCompositionLocalContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCompositionContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.munaz.aiprotectta.R
@@ -93,19 +86,20 @@ fun NavButton(Text: String = "About", route: String, navController: NavControlle
 @Composable
 private fun GroupButton (navController: NavController) {
     val openAlertDialog = remember { mutableStateOf(false)}
+    val terdekripsi = remember { mutableStateOf(false)}
     val textTitle= remember {
         mutableStateOf("test")
     }
     val textDesc =remember {
         mutableStateOf("test")
     }
-    VerifyModelIntegrity(title=textTitle, desc=textDesc)
+    VerifyModelIntegrity(title=textTitle, desc=textDesc, dek=terdekripsi)
     Row (
         modifier = Modifier
             .fillMaxWidth()
             .padding(16.dp),
     ){
-        Button(onClick = { navController.navigate(Nav.Detections.route) },
+        Button(onClick = {navController.navigate(Nav.Detections.route) },
             modifier= Modifier
                 .padding(8.dp)
                 .weight(1f)
@@ -115,35 +109,15 @@ private fun GroupButton (navController: NavController) {
             Text(text = "Mulai"
             )
         }
-        Column (modifier= Modifier
-            .padding(8.dp)
-            .weight(1f)
-            .height(150.dp)
-        )
-        {
-            Button(onClick = {
-                openAlertDialog.value=true },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-            ) {
-                Text(text = "Enkripsi")
-            }
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(onClick = { /*TODO*/ },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-            ) {
-                Text(text = "verrif")
-            }
-        }
     }
 
     when{
         openAlertDialog.value -> {
             DialogAlert(onDismissRequest = {openAlertDialog.value=false},
-                onConfirmation = {openAlertDialog.value=false},
+                onConfirmation = {
+                    if (terdekripsi.value){
+                    }
+                    openAlertDialog.value=false},
                 dialogTitle = textTitle.value,
                 dialogText = textDesc.value,
                 icon = Icons.Default.Info)
@@ -153,14 +127,20 @@ private fun GroupButton (navController: NavController) {
 }
 
 @Composable
-fun VerifyModelIntegrity(title: MutableState<String>, desc: MutableState<String>) {
+fun VerifyModelIntegrity(
+    title: MutableState<String>,
+    desc: MutableState<String>,
+    dek: MutableState<Boolean>
+) {
     val modelPath = "2.tflite"
     val contextt = LocalContext.current
     if (testModel(contextt,modelPath).isSuccess){
-        title.value="sukses"
-        desc.value= "tes"
+        title.value="Model sudah dapat di gunakan"
+        desc.value= "Apakah anda yakin untuk mulai?"
+        dek.value=true
     }else{
-        title.value="gagal"
-        desc.value= testModel(contextt,modelPath).errorMessage.toString()
+        title.value="Belum Di Dekripsi"
+        desc.value= "Perlu untuk melakukan Dekripsi"
+        dek.value=true
     }
 }

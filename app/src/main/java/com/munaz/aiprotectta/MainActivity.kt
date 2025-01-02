@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.camera.view.CameraController
 import androidx.camera.view.LifecycleCameraController
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,6 +29,7 @@ import com.munaz.aiprotectta.data.TfliteImgClassification
 import com.munaz.aiprotectta.domain.Classification
 import com.munaz.aiprotectta.navigasi.Nav
 import com.munaz.aiprotectta.preview.ImgAnalyzer
+import com.munaz.aiprotectta.preview.ViewModelDec
 import com.munaz.aiprotectta.ui.halaman.About
 import com.munaz.aiprotectta.ui.halaman.Detections
 import com.munaz.aiprotectta.ui.halaman.Home
@@ -46,32 +48,8 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             AiProtectTATheme {
-                var classifications by remember {
-                    mutableStateOf(emptyList<Classification>())
-                }
-                val analyzer = remember {
-                    ImgAnalyzer(
-                        classifier = TfliteImgClassification(
-                            context = applicationContext,
-                            modelPath =  "1.tflite",
-                        ),
-                        onResults = {
-                            Log.d(TAG, it.toString())
-                            classifications = it
-                        }
-                    )
-                }
-                val controller = remember {
-                    LifecycleCameraController(applicationContext).apply {
-                        setEnabledUseCases(CameraController.IMAGE_ANALYSIS)
-                        setImageAnalysisAnalyzer(
-                            ContextCompat.getMainExecutor(applicationContext),
-                            analyzer
-                        )
-                    }
-                }
                 Surface(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-                    Navigate(controller = controller, classifications= classifications)
+                    Navigate()
                 }
             }
         }
@@ -79,9 +57,7 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun Navigate (
-        navCont: NavHostController= rememberNavController(),
-        controller : LifecycleCameraController,
-        classifications: List<Classification>
+        navCont: NavHostController= rememberNavController()
     ){
         NavHost(
             navController = navCont,
@@ -93,8 +69,8 @@ class MainActivity : ComponentActivity() {
             composable(route = Nav.About.route) {
                 About(navController = navCont)
             }
-            composable(route = Nav.Detections.route) {
-                Detections(navController = navCont, classifications=classifications ,controller = controller)
+            composable(route = Nav.Detections.route ) {
+                Detections(navController = navCont)
             }
 //            composable(
 //                route = Screen.Detail.route,
