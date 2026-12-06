@@ -1,47 +1,86 @@
 package com.munaz.aiprotectta
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.camera.view.CameraController
+import androidx.camera.view.LifecycleCameraController
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.munaz.aiprotectta.utils.hasCameraPermission
+import com.munaz.aiprotectta.data.TfliteImgClassification
+import com.munaz.aiprotectta.domain.Classification
+import com.munaz.aiprotectta.navigasi.Nav
+import com.munaz.aiprotectta.preview.ImgAnalyzer
+import com.munaz.aiprotectta.preview.ViewModelDec
+import com.munaz.aiprotectta.ui.halaman.About
+import com.munaz.aiprotectta.ui.halaman.Detections
+import com.munaz.aiprotectta.ui.halaman.Home
 import com.munaz.aiprotectta.ui.theme.AiProtectTATheme
 
 class MainActivity : ComponentActivity() {
+    val TAG: String = "MyActivity"
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        installSplashScreen()
+        if(!hasCameraPermission()) {
+            ActivityCompat.requestPermissions(
+                this, arrayOf(android.Manifest.permission.CAMERA), 0
+            )
+        }
         setContent {
             AiProtectTATheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Surface(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+                    Navigate()
                 }
             }
         }
     }
-}
 
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    AiProtectTATheme {
-        Greeting("Android")
+    @Composable
+    fun Navigate (
+        navCont: NavHostController= rememberNavController()
+    ){
+        NavHost(
+            navController = navCont,
+            startDestination = Nav.Home.route
+        ) {
+            composable(route =Nav.Home.route) {
+                Home(navController = navCont)
+            }
+            composable(route = Nav.About.route) {
+                About(navController = navCont)
+            }
+            composable(route = Nav.Detections.route ) {
+                Detections(navController = navCont)
+            }
+//            composable(
+//                route = Screen.Detail.route,
+//                arguments = listOf(navArgument("id") {
+//                    type= NavType.StringType
+//                })
+//            ) {
+//                val id = it.arguments?.getString("id") ?: ""
+//                Detail(navController = navController,id=id)
+//            }
+        }
     }
 }

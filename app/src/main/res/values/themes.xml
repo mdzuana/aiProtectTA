@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <style name="Theme.MySplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#cbeea5</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/uin</item>
+        <item name="postSplashScreenTheme">@style/Theme.AiProtectTA</item>
+    </style>
 
     <style name="Theme.AiProtectTA" parent="android:Theme.Material.Light.NoActionBar" />
 </resources>
